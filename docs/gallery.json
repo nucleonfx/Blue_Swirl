@@ -1,0 +1,31 @@
+{
+  "formats": [
+    "VST3",
+    "AU"
+  ],
+  "signed": false,
+  "manual": "docs/BlueSwirl_Manual.pdf",
+  "notes": [
+    "The macOS version has not been tested on a Mac yet.",
+    "Inspired by the Arion SCH-1. There is no affiliation with its maker, the name belongs to its owner, and this is not an exact copy."
+  ],
+  "plugins": [
+    {
+      "order": 80,
+      "name": "Blue Swirl",
+      "file": "Blue Swirl",
+      "description": "A warm stereo chorus, from slow shimmer to rotary wobble.",
+      "about": "A stereo chorus modelled from the schematic of a 1980s pedal: Rate, Depth, Tone and an output switch for stereo or wet and dry.",
+      "tags": [
+        "chorus",
+        "vintage",
+        "modulation"
+      ],
+      "types": [
+        "Modulation"
+      ],
+      "picture": "docs/gallery/window.png",
+      "thumbnail": "docs/gallery/card.png"
+    }
+  ]
+}

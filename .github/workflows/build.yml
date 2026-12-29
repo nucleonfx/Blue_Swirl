@@ -1,0 +1,109 @@
+name: Build
+# Every push to main: the checks, then Windows. macOS as well for a version tag (v1.0) or by hand (Run workflow).
+# A version tag also makes a draft release with both downloads. Nobody sees it until it is published.
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: Also build for macOS (uses up a private repository's free minutes fastest)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  LABEL: ${{ github.ref_type == 'tag' && github.ref_name || 'test-build' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test the audio engine
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPLUG_BUILD_PLUGIN=OFF
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+      - name: Is everything ready for a release?
+        if: github.ref_type == 'tag'
+        run: python3 tools/release_check.py --tag "$LABEL"
+
+  windows:
+    needs: check
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      # one command per step: PowerShell only reports the last command of a step, which hides a compile error
+      - name: Build the engine tests
+        run: cmake --build build --config Release --target engine_test
+      - name: Run the engine tests
+        run: ctest --test-dir build -C Release -R engine_test --output-on-failure
+      - name: Build the plugin
+        run: cmake --build build --config Release --target BlueSwirl_VST3 --parallel
+      - name: Collect
+        shell: bash
+        run: |
+          mkdir dist
+          cp -r "build/BlueSwirl_artefacts/Release/VST3/Blue Swirl.vst3" dist/
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.txt dist/
+          cp docs/*_Manual.pdf dist/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Blue-Swirl-Windows
+          path: dist/
+          if-no-files-found: error
+
+  macos:
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.macos)
+    needs: check
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure (Apple silicon and Intel)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Engine tests
+        run: |
+          cmake --build build --target engine_test
+          ctest --test-dir build -R engine_test --output-on-failure
+      - name: Build VST3 and AU
+        run: cmake --build build --target BlueSwirl_VST3 BlueSwirl_AU --parallel 3
+      - name: Sign ad hoc and zip
+        run: |
+          mkdir dist
+          cp -R "build/BlueSwirl_artefacts/Release/VST3/Blue Swirl.vst3" "build/BlueSwirl_artefacts/Release/AU/Blue Swirl.component" dist/
+          codesign --force --deep -s - "dist/Blue Swirl.vst3"
+          codesign --force --deep -s - "dist/Blue Swirl.component"
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.txt dist/
+          cp docs/*_Manual.pdf dist/
+          cd dist && zip -qry "../Blue-Swirl-$LABEL-macOS.zip" .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Blue-Swirl-macOS
+          path: Blue-Swirl-*-macOS.zip
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: downloads
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd downloads/Blue-Swirl-Windows && zip -qr "../../Blue-Swirl-$LABEL-Windows.zip" .)
+          mv downloads/Blue-Swirl-macOS/*.zip .
+          gh release create "$LABEL" --draft --verify-tag --title "Blue Swirl $LABEL" --notes-file docs/RELEASE_NOTES.md ./Blue-Swirl-*.zip

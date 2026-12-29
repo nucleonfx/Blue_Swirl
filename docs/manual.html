@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blue Swirl manual</title><style>
+@page{size:A4;margin:18mm}
+body{font:11pt/1.5 "Liberation Sans",Arial,sans-serif;max-width:760px;margin:0 auto;color:#151515;background:#fff}
+h1{font-size:26pt;margin:0} h2{font-size:15pt;margin-top:26px;border-bottom:2px solid #888;break-after:avoid}
+img{display:block;width:46%;margin:16px auto} table{border-collapse:collapse;width:calc(100% - 2px)} tr{break-inside:avoid}
+td,th{border:1px solid #bbb;padding:5px 9px;text-align:left;vertical-align:top} code{background:#eee;padding:1px 4px}</style>
+<h1>Blue Swirl</h1><p>Manual, version {{VERSION}}</p>
+<img src="gallery/window.jpg" alt="The window of Blue Swirl">
+<p>A stereo chorus in the manner of a 1980s bucket-brigade pedal. Inspired by the Arion SCH-1, a stereo chorus pedal from the 1980s, and modelled from its schematic. There is no affiliation with its maker, the name belongs to its owner, and this is not an exact copy.</p>
+<h2>First sound</h2>
+<ol><li>Install it: see <code>INSTALL.txt</code> in the download.</li>
+<li>Put it on a guitar or keyboard track, after an amp plugin or before it. A stereo track is mixed to mono at the input, as a pedal does.</li>
+<li>If an amp simulator follows, set it to stereo: see the next section.</li></ol>
+<h2>Stereo, mono and amp simulators</h2>
+<p><b>Anything after Blue Swirl that adds left and right together to mono cancels the chorus.</b> On Stereo, the two sides carry the effect in opposite polarity, just as in the pedal, so in mono only the dry sound is left.</p>
+<ul><li><b>An amp simulator after Blue Swirl? Set it to stereo</b> when Out 2 is on Stereo. Some amp simulators start in mono.</li>
+<li>Must the amp simulator, or another plugin after it, stay mono? Press <b>I/O</b> and switch on <b>Mono</b>: both sides then get output 1, with the full chorus.</li>
+<li>Check for a mono button on the track, the master or your monitoring too.</li></ul>
+<h2>Controls</h2>
+<table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Rate</td><td>Speed of the movement, 0.6 to 10.8 Hz. The slow speeds are close together at the left end, as on the pedal: hold Shift for fine steps.</td></tr>
+<tr><td>Depth</td><td>How far the pitch moves. At the same Depth a faster Rate bends the pitch more, so turn Depth down for fast settings.</td></tr>
+<tr><td>Tone</td><td>Darker to the left, brighter to the right. It works on the whole sound, not only on the chorus.</td></tr>
+<tr><td>Out 2</td><td>Stereo: both sides have the chorus, in opposite polarity, which sounds widest. Direct: the right side is the plain input.</td></tr>
+<tr><td>Bypass</td><td>Click the foot part. The Check lamp is on when the effect is on.</td></tr>
+<tr><td>I/O</td><td>Input and Output level, and Mono: output 1 on both sides. These stay as they are when you change presets.</td></tr></table>
+<h2>Good to know</h2>
+<ul><li>Knobs: drag up or down, hold Shift for fine steps, double-click for the default value.</li>
+<li>Your own presets are in <code>%APPDATA%\Nucleon FX\Blue Swirl\Presets</code> on Windows, and in <code>~/Library/Application Support/Nucleon FX/Blue Swirl/Presets</code> on a Mac.</li></ul>
+<h2>Licence and credits</h2>
+<p>Designed by Rutger @ Nucleon FX. Copyright (C) 2026 Rutger Ockhorst (Nucleon FX). Free software under the GNU Affero General Public License, version 3, without any warranty. Source code: https://github.com/nucleonfx/Blue-Swirl</p>
+<p>Made with JUCE. The file THIRD_PARTY_NOTICES.md in the download lists all parts by others. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+</html>
