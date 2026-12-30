@@ -432,7 +432,7 @@ void PedalPanel::load()
 
 static juce::Rectangle<float> infoCard (juce::Rectangle<int> window)
 {
-    return window.toFloat().withSizeKeepingCentre (330, 226);
+    return window.toFloat().withSizeKeepingCentre (330, 246);
 }
 static juce::Rectangle<float> infoLink (juce::Rectangle<int> window)
 {
@@ -460,6 +460,7 @@ void PedalPanel::Info::paint (juce::Graphics& g)
              juce::String::fromUTF8 (" \xc2\xb7 \xc2\xa9 ") + kCopyright,
          13, r.removeFromTop (24), c, soft);
     put (g, look, kLicence, 13, r.removeFromTop (20), c, soft);
+    put (g, look, kNotice, 13, r.removeFromTop (20), c, soft);
     const auto link = infoLink (getLocalBounds());
     const juce::String text ("Source code and licence");
     put (g, look, text, 13, link, c, soft);

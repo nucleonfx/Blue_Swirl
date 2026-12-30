@@ -10,7 +10,7 @@ Inspired by the Arion SCH-1, a stereo chorus pedal from the 1980s, and modelled 
 
 ## Download and install
 
-Get the zip for your system from the [Releases page](https://github.com/nucleonfx/Blue-Swirl/releases) and follow `INSTALL.txt` in it. The plugin is not signed, so your system may warn about it. Only continue if you downloaded it from that page.
+Get the zip for your system from the [Releases page](https://github.com/nucleonfx/Blue_Swirl/releases) and follow `INSTALL.txt` in it. The plugin is not signed, so your system may warn about it. Only continue if you downloaded it from that page.
 
 ## Use
 
@@ -30,8 +30,8 @@ The [manual](docs/BlueSwirl_Manual.pdf) explains every control.
 You need Git, CMake 3.22 or later, and Visual Studio 2022 (Windows, with "Desktop development with C++") or Xcode (macOS). JUCE 8.0.18 is downloaded automatically.
 
 ```
-git clone https://github.com/nucleonfx/Blue-Swirl.git
-cd Blue-Swirl
+git clone https://github.com/nucleonfx/Blue_Swirl.git
+cd Blue_Swirl
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --target BlueSwirl_VST3
 ```

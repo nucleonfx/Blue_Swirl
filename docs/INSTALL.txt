@@ -1,4 +1,4 @@
-Blue Swirl 1.0
+Blue Swirl 1.1
 Not signed: your system may warn about it (see below). The manual is BlueSwirl_Manual.pdf.
 
 WINDOWS (Windows 10 or later, 64-bit, a processor with AVX2: Intel Core or AMD Ryzen, about 2013 or newer)
@@ -23,4 +23,4 @@ stereo when Out 2 is on Stereo, or switch on Mono under I/O.
 LICENCE AND SOURCE CODE
 Copyright (C) 2026 Rutger Ockhorst (Nucleon FX)
 Free software under the GNU Affero General Public License, version 3 (see LICENSE), without any warranty.
-Source code of this version: https://github.com/nucleonfx/Blue-Swirl/tree/v1.0
+Source code of this version: https://github.com/nucleonfx/Blue_Swirl/tree/v1.1
